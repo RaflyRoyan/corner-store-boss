@@ -1,4 +1,4 @@
-# Simulator Toko Implementation Plan
+# Corner Store Boss Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Godot 4.8 (edisi standar), GDScript, penguji headless buatan sendiri tanpa addon.
 
-**Spec:** `docs/superpowers/specs/2026-12-23-simulator-toko-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-23-corner-store-boss-design.md`
 
 ## Global Constraints
 
@@ -218,8 +218,8 @@ Urutan `Night.close`: buang barang kedaluwarsa, tagih sewa dan gaji, hitung repu
 **Files:** Create `export_presets.cfg`, `README.md`
 
 - [ ] **Step 1:** Pasang export template yang versinya sama dengan editor. Atur path Android SDK dan Java SDK di pengaturan editor Godot. Periksa versi JDK dan komponen SDK yang diminta dokumentasi Godot 4.8 sebelum memasang apa pun.
-- [ ] **Step 2:** Buat preset `Android`: package `com.simulatortoko.game`, arsitektur `arm64-v8a`, tanpa izin tambahan, output `build/SimulatorToko.apk`. Pakai debug keystore; jangan commit keystore atau kata sandinya.
-- [ ] **Step 3:** Jalankan `godot --headless --path . --export-debug "Android" build/SimulatorToko.apk`. Verifikasi dengan `apksigner verify`.
+- [ ] **Step 2:** Buat preset `Android`: package `com.cornerstoreboss.game`, arsitektur `arm64-v8a`, tanpa izin tambahan, output `build/CornerStoreBoss.apk`. Pakai debug keystore; jangan commit keystore atau kata sandinya.
+- [ ] **Step 3:** Jalankan `godot --headless --path . --export-debug "Android" build/CornerStoreBoss.apk`. Verifikasi dengan `apksigner verify`.
 - [ ] **Step 4:** Jika HP atau emulator tersambung, pasang dengan `adb install -r`, selesaikan satu hari, pindah ke aplikasi lain lalu kembali, dan uji tombol kembali. Jika tidak ada, laporkan bahwa uji di perangkat belum dilakukan.
 - [ ] **Step 5:** Tulis `README.md`: cara bermain, memasang APK, membuka project, menjalankan test, dan mengubah angka di `sim/balance.gd`.
 - [ ] **Step 6:** Commit `docs: panduan dan ekspor Android`.

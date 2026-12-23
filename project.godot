@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 
-config/name="Simulator Toko"
+config/name="Corner Store Boss"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/quit_on_go_back=false
 

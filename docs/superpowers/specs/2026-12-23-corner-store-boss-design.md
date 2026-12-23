@@ -1,4 +1,4 @@
-# Rancangan: Simulator Strategi Toko 2D
+# Rancangan: Corner Store Boss
 
 Tanggal: 2026-12-23
 Status: disetujui; diubah pada tanggal yang sama dari PC ke Android dengan layar tegak
