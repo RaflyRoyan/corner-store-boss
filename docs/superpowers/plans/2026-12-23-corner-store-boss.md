@@ -1,5 +1,7 @@
 # Corner Store Boss Implementation Plan
 
+> **Digantikan** oleh versi clicker: `docs/superpowers/specs/2026-12-23-clicker-design.md` dan `docs/superpowers/plans/2026-12-23-clicker.md`. Rencana ini hanya disimpan sebagai catatan.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Membuat versi pertama game strategi toko 2D yang bisa dimainkan 30 hari di HP Android dengan layar tegak.

@@ -1,5 +1,7 @@
 extends SceneTree
 ## Menjalankan semua method `test_*` di berkas tests/test_*.gd.
+## Tanpa argumen semua berkas dijalankan; `berkas.gd` atau `berkas.gd:test_nama`
+## setelah `--` membatasinya.
 ## Error script saat test berjalan juga dihitung sebagai kegagalan.
 
 
@@ -23,7 +25,11 @@ func _run() -> void:
 	OS.add_logger(counter)
 	var passed := 0
 	var failed := 0
+	var only := OS.get_cmdline_user_args()
 	for file in DirAccess.get_files_at("res://tests"):
+		var wanted := Array(only).filter(func(arg: String) -> bool: return arg.get_slice(":", 0) == file)
+		if not only.is_empty() and wanted.is_empty():
+			continue
 		if not file.begins_with("test_") or not file.ends_with(".gd") or file == "test_case.gd":
 			continue
 		var script: GDScript = load("res://tests/" + file)
@@ -34,6 +40,8 @@ func _run() -> void:
 			continue
 		for method in script.get_script_method_list():
 			if not method.name.begins_with("test_"):
+				continue
+			if not wanted.is_empty() and not wanted.has(file) and not wanted.has(file + ":" + method.name):
 				continue
 			var test = script.new()
 			test.tree = self
